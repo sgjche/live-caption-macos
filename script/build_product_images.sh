@@ -13,4 +13,5 @@ source "$ROOT_DIR/script/swift_environment.sh"
   -o "$WORK_DIR/build-product-images"
 
 "$WORK_DIR/build-product-images" "$ROOT_DIR"
+"$ROOT_DIR/script/audit_product_captions.sh"
 echo "created README and social-preview images in $ROOT_DIR/docs/assets"

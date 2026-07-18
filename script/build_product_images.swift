@@ -19,7 +19,6 @@ func load(_ name: String) throws -> NSImage {
 
 let icon = try load("app-icon.png")
 let mainWindow = try load("main-window.png")
-let captureFrame = try load("capture-frame.png")
 let floatingPanel = try load("floating-panel.png")
 let providerContext = try load("provider-context.png")
 let settingsWindow = try load("settings-window.png")
@@ -113,6 +112,120 @@ func render(width: Int, height: Int, output: URL, draw: () -> Void) throws {
     }
     try png.write(to: output, options: .atomic)
 }
+
+struct DemoCaption: Decodable {
+    let source: String
+    let translation: String
+}
+
+let demoCaptionURL = root.appendingPathComponent("script/product_demo_caption.json")
+let demoCaption = try JSONDecoder().decode(
+    DemoCaption.self,
+    from: Data(contentsOf: demoCaptionURL)
+)
+
+try render(
+    width: 1000,
+    height: 588,
+    output: assets.appendingPathComponent("capture-frame.png")
+) {
+    let canvas = NSRect(x: 0, y: 0, width: 1000, height: 588)
+    let content = NSRect(x: 0, y: 0, width: 1000, height: 560)
+
+    NSGraphicsContext.saveGraphicsState()
+    NSBezierPath(roundedRect: canvas, xRadius: 12, yRadius: 12).addClip()
+
+    NSColor(calibratedRed: 0.085, green: 0.105, blue: 0.205, alpha: 1).setFill()
+    content.fill()
+
+    NSColor(calibratedWhite: 0.93, alpha: 1).setFill()
+    NSRect(x: 0, y: 560, width: 1000, height: 28).fill()
+    for x in [15.0, 38.0, 61.0] {
+        NSColor(calibratedWhite: 0.72, alpha: 1).setFill()
+        NSBezierPath(ovalIn: NSRect(x: x - 6, y: 568, width: 12, height: 12)).fill()
+    }
+
+    let title = "Self-Created Subtitle Demo" as NSString
+    let titleAttributes: [NSAttributedString.Key: Any] = [
+        .font: NSFont.systemFont(ofSize: 14, weight: .semibold),
+        .foregroundColor: NSColor(calibratedWhite: 0.57, alpha: 1),
+    ]
+    let titleSize = title.size(withAttributes: titleAttributes)
+    title.draw(
+        at: NSPoint(x: 500 - titleSize.width / 2, y: 567),
+        withAttributes: titleAttributes
+    )
+
+    drawText(
+        "SELF-CREATED DEMO FRAME",
+        at: NSPoint(x: 22, y: 526),
+        size: 11,
+        weight: .bold,
+        color: NSColor(calibratedRed: 0.58, green: 0.63, blue: 0.75, alpha: 1),
+        tracking: 1.3
+    )
+
+    NSColor(calibratedRed: 0.72, green: 0.78, blue: 0.90, alpha: 1).setFill()
+    NSBezierPath(ovalIn: NSRect(x: 720, y: 365, width: 88, height: 88)).fill()
+
+    let farMountain = NSBezierPath()
+    farMountain.move(to: NSPoint(x: 0, y: 135))
+    farMountain.line(to: NSPoint(x: 0, y: 210))
+    farMountain.line(to: NSPoint(x: 198, y: 318))
+    farMountain.line(to: NSPoint(x: 438, y: 190))
+    farMountain.line(to: NSPoint(x: 650, y: 290))
+    farMountain.line(to: NSPoint(x: 1000, y: 175))
+    farMountain.line(to: NSPoint(x: 1000, y: 135))
+    farMountain.close()
+    NSColor(calibratedRed: 0.075, green: 0.155, blue: 0.205, alpha: 1).setFill()
+    farMountain.fill()
+
+    NSColor(calibratedRed: 0.055, green: 0.065, blue: 0.075, alpha: 1).setFill()
+    let buildings: [(CGFloat, CGFloat, CGFloat)] = [
+        (70, 48, 28), (157, 48, 50), (244, 48, 73), (331, 48, 36),
+        (418, 48, 58), (505, 48, 80), (592, 48, 43), (679, 48, 64),
+        (766, 48, 86), (853, 48, 48), (940, 48, 71),
+    ]
+    for (x, width, height) in buildings {
+        NSRect(x: x, y: 135, width: width, height: height).fill()
+        NSColor(calibratedRed: 0.80, green: 0.58, blue: 0.29, alpha: 1).setFill()
+        for y in stride(from: CGFloat(142), to: 135 + height - 8, by: 19) {
+            NSRect(x: x + 9, y: y, width: 10, height: 8).fill()
+        }
+        NSColor(calibratedRed: 0.055, green: 0.065, blue: 0.075, alpha: 1).setFill()
+    }
+
+    let captureArea = NSBezierPath(
+        roundedRect: NSRect(x: 150, y: 40, width: 700, height: 108),
+        xRadius: 6,
+        yRadius: 6
+    )
+    captureArea.lineWidth = 2
+    NSColor(calibratedRed: 0.16, green: 0.58, blue: 0.38, alpha: 0.90).setStroke()
+    captureArea.stroke()
+
+    NSColor(calibratedRed: 0.025, green: 0.045, blue: 0.075, alpha: 0.96).setFill()
+    NSBezierPath(
+        roundedRect: NSRect(x: 212, y: 53, width: 576, height: 62),
+        xRadius: 11,
+        yRadius: 11
+    ).fill()
+
+    let subtitle = demoCaption.source as NSString
+    let subtitleAttributes: [NSAttributedString.Key: Any] = [
+        .font: NSFont.systemFont(ofSize: 30, weight: .medium),
+        .foregroundColor: NSColor.white,
+    ]
+    let subtitleSize = subtitle.size(withAttributes: subtitleAttributes)
+    subtitle.draw(
+        at: NSPoint(x: 500 - subtitleSize.width / 2, y: 67),
+        withAttributes: subtitleAttributes
+    )
+
+    NSGraphicsContext.restoreGraphicsState()
+}
+
+let captureFrame = try load("capture-frame.png")
 
 try render(
     width: 1280,

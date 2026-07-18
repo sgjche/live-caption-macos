@@ -27,5 +27,8 @@ jobs:
       - name: Run checks
         run: ./script/run_checks.sh debug
 
+      - name: Verify product screenshot captions
+        run: ./script/audit_product_captions.sh
+
       - name: Build and verify release contract
         run: ./script/build_release.sh --version 0.1.0 --build-number "${GITHUB_RUN_NUMBER}"
