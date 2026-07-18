@@ -76,8 +76,10 @@ actor ScreenCaptureService {
             onFrame: onFrame,
             onError: onError,
             onStopped: { [weak self] error in
-                Task {
-                    await self?.handleUnexpectedStop(sessionID: sessionID)
+                if let service = self {
+                    Task {
+                        await service.handleUnexpectedStop(sessionID: sessionID)
+                    }
                 }
                 onStopped(error)
             }
