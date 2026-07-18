@@ -105,6 +105,7 @@ final class AppModel: ObservableObject {
     private var sourceContextTracker = TranslationSourceContextTracker()
     private var currentSubtitlePreviousSourceTexts: [String] = []
     private var captionHistoryStore: CaptionHistoryStore
+    private var soakMetricsRecorder: SoakMetricsRecorder?
     private var isInitialized = false
 
     init(
@@ -175,6 +176,17 @@ final class AppModel: ObservableObject {
                 self?.screenParametersDidChange()
             }
             .store(in: &cancellables)
+
+        soakMetricsRecorder = SoakMetricsRecorder.startIfConfigured { [weak self] in
+            guard let self else { return .unavailable }
+            return SoakApplicationMetrics(
+                isCapturing: self.isCapturing,
+                ocrLatencyMilliseconds: self.ocrDiagnostics.snapshot.latencyMilliseconds,
+                translationLatencyMilliseconds: self.translationLatencyMilliseconds,
+                queueDepth: self.translationQueueCount,
+                skippedCaptions: self.translationSkippedCount
+            )
+        }
     }
 
     var canStart: Bool {

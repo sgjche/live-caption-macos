@@ -7,10 +7,10 @@ EXECUTABLE_NAME="LiveCaption"
 BUNDLE_ID="com.jc.LiveCaption"
 
 case "$MODE" in
-  run|--debug|debug|--logs|logs|--telemetry|telemetry|--verify|verify)
+  run|--debug|debug|--logs|logs|--telemetry|telemetry|--verify|verify|--prepare|prepare)
     ;;
   *)
-    echo "usage: $0 [run|--debug|--logs|--telemetry|--verify]" >&2
+    echo "usage: $0 [run|--debug|--logs|--telemetry|--verify|--prepare]" >&2
     exit 2
     ;;
 esac
@@ -101,5 +101,8 @@ case "$MODE" in
     open_app
     sleep 2
     pgrep -x "$EXECUTABLE_NAME" >/dev/null
+    ;;
+  --prepare|prepare)
+    echo "$APP_BUNDLE"
     ;;
 esac

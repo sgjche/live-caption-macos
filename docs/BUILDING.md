@@ -26,6 +26,14 @@ Other modes:
 ./script/build_and_run.sh --telemetry
 ```
 
+Run the opt-in, privacy-safe two-hour metrics recorder with:
+
+```bash
+./script/run_soak_test.sh --app "/Applications/Live Caption.app"
+```
+
+See [SOAK_TESTING.md](SOAK_TESTING.md) for the numeric CSV schema, short-run options, and acceptance procedure.
+
 Run deterministic checks without launching the GUI:
 
 ```bash
@@ -61,7 +69,7 @@ Resources/                 Info.plist, app icon, signing requirement
 Sources/LiveCaption/       SwiftUI app, AppKit windows, capture/OCR services
 Sources/LiveCaptionCore/   Provider, translation, filtering, persistence logic
 Sources/*Checks/           Deterministic executable test suites
-script/                    Build, check, icon, signing, and release scripts
+script/                    Build, check, soak-test, icon, signing, and release scripts
 docs/                      User, provider, privacy, build, and test documentation
 .github/                   CI, release workflow, and contribution templates
 ```

@@ -13,7 +13,7 @@ Live Caption performs these operations locally:
 
 Captured frames are processed in memory. Live Caption does not save screenshots, subtitle recordings, OCR transcripts, translations, or caption-history files. Completed-caption history is memory-only and disappears when the app quits.
 
-The current version has no analytics or telemetry service. Deterministic checks and runtime status reporting do not intentionally log subtitle contents.
+The current version has no remote analytics or always-on telemetry service. Deterministic checks and runtime status reporting do not intentionally log subtitle contents. An opt-in developer soak-test launcher can write a local numeric CSV containing CPU, memory, main-actor scheduling delay, capture state, OCR/translation latency, queue depth, and skipped-caption counts. It is inactive during normal launches and does not record subtitle text, translations, tokens, endpoints, model names, screenshots, or caption history.
 
 ## Data sent to a translation provider
 

@@ -23,6 +23,7 @@ This checklist is the publication gate for v0.1.0. Do not make the repository pu
 ## Two-hour soak test
 
 Use self-created demonstration subtitles. Record metrics, not subtitle contents.
+Start the opt-in recorder against the downloaded candidate with `./script/run_soak_test.sh --app "/Applications/Live Caption.app"` and follow [SOAK_TESTING.md](SOAK_TESTING.md).
 
 | Metric | Start | 30 min | 60 min | 90 min | 120 min |
 | --- | --- | --- | --- | --- | --- |

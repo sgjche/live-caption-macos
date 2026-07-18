@@ -538,3 +538,28 @@ do {
 }
 
 print("PASS: translation preferences, buffer, and Keychain token storage")
+
+let soakMetricsSnapshot = SoakMetricsSnapshot(
+    timestamp: Date(timeIntervalSince1970: 0),
+    elapsedSeconds: 30,
+    cpuPercent: 24.5,
+    residentMemoryMegabytes: 128,
+    mainActorDelayMilliseconds: 3.2,
+    isCapturing: true,
+    ocrLatencyMilliseconds: 42,
+    translationLatencyMilliseconds: nil,
+    queueDepth: 2,
+    skippedCaptions: 1
+)
+let expectedSoakHeader = "timestamp_utc,elapsed_seconds,cpu_percent,resident_memory_mb,main_actor_delay_ms,is_capturing,ocr_latency_ms,translation_latency_ms,queue_depth,skipped_captions"
+let expectedSoakRow = "1970-01-01T00:00:00Z,30.0,24.5,128.0,3.2,1,42.0,,2,1"
+guard SoakMetricsSnapshot.csvHeader == expectedSoakHeader,
+      soakMetricsSnapshot.csvRow == expectedSoakRow else {
+    fail("Soak metrics CSV output must remain stable and numeric-only")
+}
+for forbiddenField in ["source_text", "translated_text", "token", "endpoint", "model"] {
+    guard !SoakMetricsSnapshot.csvHeader.contains(forbiddenField) else {
+        fail("Soak metrics must not include sensitive or caption-content fields")
+    }
+}
+print("PASS: privacy-safe soak metrics CSV")
