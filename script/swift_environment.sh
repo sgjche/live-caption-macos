@@ -15,7 +15,14 @@ if [[ -n "$SWIFT_INTERFACE" ]]; then
   if [[ -n "$SDK_COMPILER_VERSION" \
       && "$SDK_COMPILER_VERSION" != "$INSTALLED_COMPILER_VERSION" \
       && "$SDK_MAJOR_MINOR" == "$INSTALLED_MAJOR_MINOR" ]]; then
-    export LIVE_CAPTION_INTERFACE_COMPILER_VERSION="$SDK_COMPILER_VERSION"
+    # This frontend flag is available in the local Command Line Tools compiler,
+    # but not in every Xcode 15.4 Swift 5.10 toolchain (including GitHub's
+    # macOS 14 runner). Only enable the SDK/compiler compatibility workaround
+    # when the active compiler advertises support for it.
+    if "$REAL_SWIFTC" -help-hidden 2>&1 \
+        | grep -F -- '-interface-compiler-version' >/dev/null; then
+      export LIVE_CAPTION_INTERFACE_COMPILER_VERSION="$SDK_COMPILER_VERSION"
+    fi
   fi
 fi
 
