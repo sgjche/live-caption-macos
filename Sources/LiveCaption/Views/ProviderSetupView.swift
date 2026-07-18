@@ -133,7 +133,7 @@ struct ProviderSetupView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         if let disclosure = model.providerDataDisclosure {
                             Label(disclosure, systemImage: "cloud.fill")
-                                .foregroundStyle(.blue)
+                                .foregroundStyle(.tint)
                         }
                         Label(
                             model.translationAvailabilityDescription,

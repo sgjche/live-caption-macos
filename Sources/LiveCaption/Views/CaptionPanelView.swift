@@ -52,6 +52,7 @@ struct CaptionPanelView: View {
         // Column order is always OCR on the left and translation on the right.
         // Each text column still receives its language's natural direction.
         .environment(\.layoutDirection, .leftToRight)
+        .tint(LiveCaptionBrand.accent)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Floating translated captions")
     }

@@ -19,7 +19,7 @@ struct MainControlView: View {
             }
             .padding(24)
         }
-        .tint(Color(red: 0.40, green: 0.43, blue: 0.96))
+        .tint(LiveCaptionBrand.accent)
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             model.refreshPermissionStatus()
             model.refreshTokenStatus()
@@ -31,7 +31,7 @@ struct MainControlView: View {
             Image(nsImage: NSApp.applicationIconImage)
                 .resizable()
                 .interpolation(.high)
-                .frame(width: 58, height: 58)
+                .frame(width: 62, height: 62)
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 5) {
@@ -47,13 +47,15 @@ struct MainControlView: View {
 
             Spacer(minLength: 12)
 
-            Text("TECHNICAL PREVIEW")
-                .font(.caption2.weight(.semibold))
-                .tracking(0.7)
+            Text("Technical preview")
+                .font(.caption.weight(.semibold))
                 .foregroundStyle(.tint)
-                .padding(.horizontal, 9)
-                .padding(.vertical, 5)
-                .background(.tint.opacity(0.10), in: Capsule())
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(
+                    .tint.opacity(0.10),
+                    in: RoundedRectangle(cornerRadius: 7, style: .continuous)
+                )
         }
         .padding(16)
         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))

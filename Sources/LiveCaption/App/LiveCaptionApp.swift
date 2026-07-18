@@ -76,6 +76,7 @@ struct LiveCaptionApp: App {
 
         Settings {
             ProviderSettingsView(model: model)
+                .tint(LiveCaptionBrand.accent)
         }
     }
 }

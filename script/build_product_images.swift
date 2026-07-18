@@ -24,9 +24,9 @@ let floatingPanel = try load("floating-panel.png")
 let providerContext = try load("provider-context.png")
 let settingsWindow = try load("settings-window.png")
 
-let accent = NSColor(calibratedRed: 0.42, green: 0.45, blue: 0.98, alpha: 1)
-let backgroundTop = NSColor(calibratedRed: 0.055, green: 0.062, blue: 0.095, alpha: 1)
-let backgroundBottom = NSColor(calibratedRed: 0.105, green: 0.105, blue: 0.19, alpha: 1)
+let accent = NSColor(calibratedRed: 0.37, green: 0.73, blue: 0.49, alpha: 1)
+let backgroundTop = NSColor(calibratedRed: 0.055, green: 0.065, blue: 0.060, alpha: 1)
+let backgroundBottom = NSColor(calibratedRed: 0.080, green: 0.110, blue: 0.095, alpha: 1)
 
 func drawBackground(in rect: NSRect) {
     NSGradient(colors: [backgroundBottom, backgroundTop])?.draw(in: rect, angle: 78)
@@ -80,7 +80,7 @@ func drawPill(_ text: String, in rect: NSRect) {
         at: NSPoint(x: rect.minX + 15, y: rect.minY + 9),
         size: 12,
         weight: .semibold,
-        color: NSColor(calibratedRed: 0.70, green: 0.72, blue: 1, alpha: 1),
+        color: NSColor(calibratedRed: 0.72, green: 0.93, blue: 0.78, alpha: 1),
         tracking: 0.8
     )
 }

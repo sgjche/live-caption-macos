@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/app-icon.png" width="128" height="128" alt="Live Caption app icon showing paired subtitle panes inside capture corners">
+  <img src="docs/assets/app-icon.png" width="128" height="128" alt="Live Caption app icon showing source and translated subtitle planes meeting across a diagonal cut">
 </p>
 
 <h1 align="center">Live Caption</h1>
@@ -12,7 +12,7 @@
 
 <p align="center">
   <img alt="macOS 14 or newer" src="https://img.shields.io/badge/macOS-14%2B-303238?logo=apple">
-  <img alt="Apple silicon arm64" src="https://img.shields.io/badge/Apple%20silicon-arm64-5B5BD6">
+  <img alt="Apple silicon arm64" src="https://img.shields.io/badge/Apple%20silicon-arm64-3B8658">
   <img alt="Swift 5.10" src="https://img.shields.io/badge/Swift-5.10-F05138?logo=swift&logoColor=white">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-4C9A7D"></a>
 </p>
@@ -38,7 +38,7 @@ Live Caption is a native macOS app that reads subtitles from a screen region wit
 
 | Setup and translation | Active capture area |
 | --- | --- |
-| ![Main setup window with OCR, language, provider, and translation-buffer controls](docs/assets/main-window.png) | ![A subtle indigo capture frame around self-created Japanese demo subtitles](docs/assets/capture-frame.png) |
+| ![Main setup window with OCR, language, provider, and translation-buffer controls](docs/assets/main-window.png) | ![A subtle capture frame around self-created Japanese demo subtitles](docs/assets/capture-frame.png) |
 | Floating captions | Provider and appearance settings |
 | ![Floating panel with Japanese source text on the left and English translation on the right](docs/assets/floating-panel.png) | ![Live Caption provider, source-context, history, and appearance settings](docs/assets/settings.png) |
 

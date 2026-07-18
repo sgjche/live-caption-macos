@@ -4,6 +4,10 @@ All notable changes to Live Caption are documented here. The project follows [Se
 
 ## [Unreleased]
 
+### Changed
+
+- Reworked the app icon and product surfaces around a paired source-and-translation mark with a restrained jade accent.
+
 ### Planned
 
 - Broader two-Mac release-candidate validation and soak testing.

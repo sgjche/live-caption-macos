@@ -57,7 +57,7 @@ private final class CaptureAreaOutlineView: NSView {
 
         let outline = NSBezierPath(roundedRect: outlineRect, xRadius: 4, yRadius: 4)
         outline.lineWidth = 1.5
-        NSColor.systemIndigo.withAlphaComponent(0.72).setStroke()
+        LiveCaptionBrand.accentNSColor.withAlphaComponent(0.78).setStroke()
         outline.stroke()
     }
 }
