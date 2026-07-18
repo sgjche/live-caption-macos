@@ -1,0 +1,10 @@
+.build/
+dist/
+.release/
+artifacts/
+.swiftpm/
+.DS_Store
+*.xcuserstate
+.env
+.env.*
+!.env.example

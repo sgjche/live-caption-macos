@@ -1,0 +1,62 @@
+name: Draft release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build draft pre-release
+    runs-on: macos-14
+    timeout-minutes: 25
+
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate tag and version
+        id: version
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Tag must use vMAJOR.MINOR.PATCH" >&2
+            exit 1
+          fi
+          PLIST_VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resources/Info.plist)"
+          if [[ "$VERSION" != "$PLIST_VERSION" ]]; then
+            echo "Tag $TAG does not match Info.plist version $PLIST_VERSION" >&2
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Confirm Apple-silicon runner
+        run: test "$(uname -m)" = "arm64"
+
+      - name: Build and verify release artifact
+        run: ./script/build_release.sh --version "${{ steps.version.outputs.version }}" --build-number "${GITHUB_RUN_NUMBER}"
+
+      - name: Create draft pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        shell: bash
+        run: |
+          ZIP="artifacts/LiveCaption-v${VERSION}-macos-arm64.zip"
+          gh release create "${GITHUB_REF_NAME}" \
+            "$ZIP" \
+            "$ZIP.sha256" \
+            --draft \
+            --prerelease \
+            --latest=false \
+            --verify-tag \
+            --generate-notes \
+            --notes "$(cat "docs/release-notes/v${VERSION}.md")" \
+            --title "Live Caption v${VERSION}"

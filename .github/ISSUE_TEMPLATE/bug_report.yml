@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a reproducible problem in Live Caption.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: checkboxes
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and read the troubleshooting guide.
+          required: true
+        - label: I removed tokens, private captions, account details, and copyrighted video from this report.
+          required: true
+        - label: This is not a security vulnerability or unintended data disclosure.
+          required: true
+  - type: input
+    attributes:
+      label: Live Caption version
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Mac and macOS
+      description: Include chip, memory, and macOS version.
+      placeholder: MacBook Air M2, 16 GB, macOS 14.7
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Describe the result and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Select…
+        2. Start…
+        3. Observe…
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Relevant configuration
+      description: Provider/model, source/target, FPS, confirmation, noise filter, context, buffer, displays, and fullscreen state. Never include a token.
+  - type: textarea
+    attributes:
+      label: Resource or timing observations
+      description: Optional CPU, memory, OCR latency, translation latency, queue depth, and skipped count. Do not paste subtitle contents.

@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to Live Caption are documented here. The project follows [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Planned
+
+- Broader two-Mac release-candidate validation and soak testing.
+- Developer ID signing and notarization for a warning-free general-audience install.
+
+## [0.1.0] - 2026-07-18
+
+### Added
+
+- Region-based ScreenCaptureKit capture with a subtle active-area frame.
+- Multilingual Vision OCR, subtitle stabilization, background-text reduction, sampling controls, and adjustable confirmation.
+- Ollama, LM Studio, Groq, and custom OpenAI-compatible translation with selectable languages and models.
+- Serial bounded translation buffer, explicit skipped-caption reporting, and optional source-only context.
+- Movable, resizable, click-through floating captions with source and translation columns, text-size controls, and memory-only history.
+- Keychain-backed provider tokens, product documentation, CI, reproducible arm64 release packaging, and ad-hoc signature verification.
+
+### Distribution notes
+
+- Requires macOS 14 or newer on Apple silicon.
+- The preview ZIP is ad-hoc signed and unnotarized. Follow [INSTALL.md](docs/INSTALL.md) for checksum and Gatekeeper instructions.
+
+[Unreleased]: https://github.com/sgjche/live-caption-macos/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/sgjche/live-caption-macos/releases/tag/v0.1.0

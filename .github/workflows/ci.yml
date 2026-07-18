@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-check:
+    name: SwiftPM build and deterministic checks
+    runs-on: macos-14
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Confirm Apple-silicon runner
+        run: |
+          test "$(uname -m)" = "arm64"
+          sw_vers
+          swift --version
+
+      - name: Run checks
+        run: ./script/run_checks.sh debug
+
+      - name: Build and verify release contract
+        run: ./script/build_release.sh --version 0.1.0 --build-number "${GITHUB_RUN_NUMBER}"
