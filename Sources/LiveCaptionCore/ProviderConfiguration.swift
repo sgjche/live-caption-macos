@@ -41,7 +41,7 @@ public enum ProviderPreset: String, Codable, CaseIterable, Identifiable, Sendabl
     public var defaultModelID: String? {
         switch self {
         case .groq:
-            "qwen/qwen3.6-27b"
+            "qwen/qwen3.8-27b"
         case .ollama, .lmStudio, .custom:
             nil
         }

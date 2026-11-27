@@ -3,7 +3,7 @@
 LIVE_CAPTION_ROOT_DIR="${LIVE_CAPTION_ROOT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 MODULE_CACHE="$LIVE_CAPTION_ROOT_DIR/.build/module-cache"
 REAL_SWIFTC="$(xcrun --find swiftc)"
-SDK_PATH="$(xcrun --sdk macosx --show-sdk-path)"
+SDK_PATH="${SDKROOT:-$(xcrun --sdk macosx --show-sdk-path)}"
 SWIFT_INTERFACE="$(find "$SDK_PATH/usr/lib/swift/Swift.swiftmodule" -name '*-apple-macos.swiftinterface' -print -quit)"
 
 if [[ -n "$SWIFT_INTERFACE" ]]; then

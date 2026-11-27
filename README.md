@@ -7,7 +7,7 @@
 <p align="center"><strong>Screen subtitles, translated while you watch.</strong></p>
 
 <p align="center">
-  <a href="https://github.com/sgjche/live-caption-macos/releases/tag/v0.1.0"><strong>Download the latest technical preview</strong></a>
+  <a href="#build-from-source"><strong>Build the current technical preview</strong></a>
 </p>
 
 <p align="center">
@@ -34,6 +34,15 @@ Live Caption is a native macOS app that reads subtitles from a screen region wit
 - Floating source/translation panel that can sit over fullscreen video, with adjustable text size and memory-only history.
 - OCR-only operation when translation is unavailable.
 
+## Latest source updates
+
+The current `main` branch includes:
+
+- **Groq Qwen 3.8:** `qwen/qwen3.8-27b` is the default when available, with `reasoning_effort: "none"` for fast translation. Saved Qwen 3.6 selections migrate automatically.
+- **Caption placement fix:** drag the panel background or caption text to move it. Edges remain available for resizing, and Watching Mode stays click-through.
+
+These updates are available when [building from source](#build-from-source). The existing v0.1.0 draft predates these fixes and has not been published.
+
 ## Screenshots
 
 | Setup and translation | Active capture area |
@@ -44,21 +53,22 @@ Live Caption is a native macOS app that reads subtitles from a screen region wit
 
 ## Quick start
 
-1. Download `LiveCaption-v0.1.0-macos-arm64.zip` and its `.sha256` file from the [official v0.1.0 release](https://github.com/sgjche/live-caption-macos/releases/tag/v0.1.0).
-2. In Terminal, verify the archive:
+A public binary release has not been published yet. Build the current app from source:
 
-   ```bash
-   shasum -a 256 LiveCaption-v0.1.0-macos-arm64.zip
-   ```
+```bash
+git clone https://github.com/sgjche/live-caption-macos.git
+cd live-caption-macos
+./script/build_and_run.sh
+```
 
-   The result must exactly match the published checksum file.
-3. Unzip the archive and move **Live Caption.app** to Applications.
-4. Try opening it once. macOS will block or warn because the app is not Developer ID signed or notarized.
-5. Open **System Settings → Privacy & Security**, scroll to **Security**, click **Open Anyway**, authenticate, and confirm **Open**. See [Apple’s current instructions](https://support.apple.com/en-ca/102445).
-6. Grant Screen Recording permission. Quit and reopen Live Caption if macOS asks.
-7. Select the subtitle area, choose source and target languages, and start captions. Translation is optional; see [Provider setup](docs/PROVIDERS.md).
+1. Grant Screen Recording permission. Quit and reopen Live Caption if macOS asks.
+2. Select the subtitle area and choose source and target languages.
+3. For Groq, save your API token in Settings, click **Test Connection**, and use **Qwen 3.8 27B**. Reasoning is disabled automatically for this model. See [Provider setup](docs/PROVIDERS.md) for local and custom providers.
+4. Start captions. Use **Place Caption Panel** to drag the caption background or text and resize from an edge; switch to **Watching Mode** for click-through captions.
 
-Never globally disable Gatekeeper, and do not use `sudo spctl --master-disable` or blanket quarantine-removal commands. See [INSTALL.md](docs/INSTALL.md) for the complete installation and upgrade procedure.
+See [BUILDING.md](docs/BUILDING.md) for toolchain requirements. When binary releases are published, download only from [official GitHub Releases](https://github.com/sgjche/live-caption-macos/releases), verify the archive checksum, and follow [INSTALL.md](docs/INSTALL.md) for the supported Gatekeeper **Open Anyway** flow.
+
+Never globally disable Gatekeeper, and do not use `sudo spctl --master-disable` or blanket quarantine-removal commands.
 
 ## Provider matrix
 
@@ -66,7 +76,7 @@ Never globally disable Gatekeeper, and do not use `sudo spctl --master-disable` 
 | --- | --- | --- | --- | --- |
 | Ollama | Local | `http://127.0.0.1:11434/v1` | Optional | Select any loaded chat/instruct model |
 | LM Studio | Local | `http://127.0.0.1:1234/v1` | Optional | Select any loaded chat/instruct model |
-| Groq | Cloud | `https://api.groq.com/openai/v1` | Required | Select from the account’s available models; defaults to `qwen/qwen3.6-27b` when available |
+| Groq | Cloud | `https://api.groq.com/openai/v1` | Required | Select from the account’s available models; defaults to `qwen/qwen3.8-27b` when available |
 | Custom | You decide | `http://127.0.0.1:8000/v1` | Optional | OpenAI-compatible `/models` and `/chat/completions` |
 
 Live Caption does not install, start, download, load, or unload models. Ollama requests disable reasoning for speed. Groq’s default Qwen model also receives `reasoning_effort: "none"`; other Groq/custom/LM Studio requests omit that field for compatibility. Details are in [PROVIDERS.md](docs/PROVIDERS.md).

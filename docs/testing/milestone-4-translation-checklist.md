@@ -29,7 +29,7 @@ Model and latency notes:
 - [ ] Select Groq and confirm the default endpoint is `https://api.groq.com/openai/v1`.
 - [ ] Save a Groq API token in Settings; confirm it remains hidden and is stored in Keychain.
 - [ ] **Test Connection** lists the account's currently available Groq models.
-- [ ] `qwen/qwen3.6-27b` is selected by default when the model is available.
+- [ ] `qwen/qwen3.8-27b` is selected by default when the model is available.
 - [ ] Qwen requests include `reasoning_effort: "none"` and return translation-only text.
 - [ ] Select a chat/instruct model and confirm translated captions appear in timeline order.
 - [ ] Clear or invalidate the token; confirm OCR continues with a recoverable provider error.

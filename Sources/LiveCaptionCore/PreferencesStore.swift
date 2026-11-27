@@ -253,6 +253,12 @@ public final class PreferencesStore {
               !model.isEmpty else {
             return nil
         }
+        if preset == .groq,
+           model == "qwen/qwen3.6-27b",
+           let replacement = preset.defaultModelID {
+            defaults.set(replacement, forKey: Key.selectedModel(preset))
+            return replacement
+        }
         return model
     }
 

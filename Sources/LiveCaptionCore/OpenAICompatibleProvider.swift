@@ -118,7 +118,7 @@ public final class OpenAICompatibleProvider: TranslationProvider, @unchecked Sen
             return "none"
         }
         if configuration.preset == .groq,
-           configuration.modelID == ProviderPreset.groq.defaultModelID {
+           ["qwen/qwen3.6-27b", "qwen/qwen3.8-27b"].contains(configuration.modelID) {
             return "none"
         }
         return nil

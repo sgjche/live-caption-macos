@@ -9,6 +9,7 @@ final class CaptionPanelController {
     private let savedFrame: CGRect?
     private var panel: NonactivatingCaptionPanel?
     private var hostingView: NSHostingView<CaptionPanelView>?
+    private var placementDragView: CaptionPanelDragView?
     private var presentation = CaptionPanelPresentation.empty
     private var notificationTokens: [NSObjectProtocol] = []
 
@@ -79,6 +80,15 @@ final class CaptionPanelController {
         // SwiftUI's intrinsic content size from collapsing an empty panel.
         contentContainer.addSubview(hostingView)
 
+        // Borderless, nonactivating panels do not reliably begin AppKit's
+        // background-window drag. Handle placement drags above the hosted text;
+        // the window still owns its native resize edges.
+        let placementDragView = CaptionPanelDragView(
+            frame: contentContainer.bounds.insetBy(dx: 8, dy: 8)
+        )
+        placementDragView.autoresizingMask = [.width, .height]
+        contentContainer.addSubview(placementDragView)
+
         panel.title = "Floating Captions"
         panel.level = .floating
         panel.collectionBehavior = [
@@ -94,13 +104,14 @@ final class CaptionPanelController {
         panel.backgroundColor = .clear
         panel.hasShadow = false
         panel.animationBehavior = .utilityWindow
-        panel.isMovableByWindowBackground = true
+        panel.isMovableByWindowBackground = false
         panel.minSize = NSSize(width: 480, height: 96)
         panel.contentView = contentContainer
         panel.setFrame(frame, display: false)
 
         self.panel = panel
         self.hostingView = hostingView
+        self.placementDragView = placementDragView
         observeFrameChanges(for: panel)
         applyMode(.watching)
         return panel
@@ -112,11 +123,13 @@ final class CaptionPanelController {
         case .placement:
             panel.ignoresMouseEvents = false
             panel.hasShadow = true
-            panel.isMovableByWindowBackground = true
+            panel.isMovable = true
+            placementDragView?.isHidden = false
         case .watching:
             panel.ignoresMouseEvents = true
             panel.hasShadow = false
-            panel.isMovableByWindowBackground = false
+            panel.isMovable = false
+            placementDragView?.isHidden = true
         }
     }
 
@@ -205,4 +218,38 @@ private extension CGRect {
 private final class NonactivatingCaptionPanel: NSPanel {
     override var canBecomeKey: Bool { false }
     override var canBecomeMain: Bool { false }
+}
+
+private final class CaptionPanelDragView: NSView {
+    private var dragStartOnScreen: CGPoint?
+    private var initialWindowOrigin: CGPoint?
+
+    override var mouseDownCanMoveWindow: Bool { false }
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+    override func mouseDown(with event: NSEvent) {
+        guard let window, window.isMovable else { return }
+        dragStartOnScreen = window.convertPoint(toScreen: event.locationInWindow)
+        initialWindowOrigin = window.frame.origin
+    }
+
+    override func mouseDragged(with event: NSEvent) {
+        guard !isHidden,
+              let window, window.isMovable, !window.ignoresMouseEvents,
+              let dragStartOnScreen, let initialWindowOrigin else { return }
+        let location = window.convertPoint(toScreen: event.locationInWindow)
+        window.setFrameOrigin(CGPoint(
+            x: initialWindowOrigin.x + location.x - dragStartOnScreen.x,
+            y: initialWindowOrigin.y + location.y - dragStartOnScreen.y
+        ))
+    }
+
+    override func mouseUp(with event: NSEvent) {
+        dragStartOnScreen = nil
+        initialWindowOrigin = nil
+    }
+
+    override func resetCursorRects() {
+        addCursorRect(bounds, cursor: .openHand)
+    }
 }

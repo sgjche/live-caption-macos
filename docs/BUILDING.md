@@ -41,6 +41,14 @@ Run deterministic checks without launching the GUI:
 ./script/run_checks.sh release
 ```
 
+For caption-window changes, also run the native panel regression checks in a normal logged-in macOS session after building:
+
+```bash
+./script/run_caption_panel_checks.sh
+```
+
+An optional first argument selects the SwiftPM build's bin directory. This suite sends in-process AppKit events to the real panel controller and checks exact movement, frame persistence, drag cancellation, and watching-mode click-through. Confirm native edge resizing in the launched app as well.
+
 The checks use protocol stubs and do not require Ollama, LM Studio, Groq, a token, or network access. Keychain checks require a normal user login session.
 
 ## Release build

@@ -251,7 +251,7 @@ guard TargetLanguageCatalog.identifiers.contains("en"),
 guard ProviderPreset.ollama.defaultBaseURL.absoluteString == "http://127.0.0.1:11434/v1",
       ProviderPreset.lmStudio.defaultBaseURL.absoluteString == "http://127.0.0.1:1234/v1",
       ProviderPreset.groq.defaultBaseURL.absoluteString == "https://api.groq.com/openai/v1",
-      ProviderPreset.groq.defaultModelID == "qwen/qwen3.6-27b",
+      ProviderPreset.groq.defaultModelID == "qwen/qwen3.8-27b",
       ProviderPreset.groq.requiresBearerToken,
       ProviderPreset.groq.isCloudHosted,
       !ProviderPreset.ollama.requiresBearerToken,
@@ -441,6 +441,15 @@ guard preferences.setEndpoint("HTTP://192.168.1.10:1234/v1/", for: .lmStudio),
 preferences.setSelectedModel("local-translator", for: .lmStudio)
 guard preferences.setEndpoint("HTTPS://API.GROQ.COM:443/openai/v1/", for: .groq) else {
     fail("Preferences must accept the Groq HTTPS endpoint")
+}
+preferences.setSelectedModel("qwen/qwen3.6-27b", for: .groq)
+guard preferences.selectedModel(for: .groq) == "qwen/qwen3.8-27b",
+      isolatedDefaults.string(forKey: "translation.selectedModel.groq") == "qwen/qwen3.8-27b" else {
+    fail("The retired Groq Qwen selection must migrate to Qwen 3.8 and persist")
+}
+preferences.setSelectedModel("qwen/qwen3.6-27b", for: .custom)
+guard preferences.selectedModel(for: .custom) == "qwen/qwen3.6-27b" else {
+    fail("Groq model migration must not change custom endpoint selections")
 }
 preferences.setSelectedModel("groq-translator", for: .groq)
 

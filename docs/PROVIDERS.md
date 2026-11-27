@@ -37,7 +37,7 @@ Default endpoint: `https://api.groq.com/openai/v1`
 
 Groq is cloud-hosted and requires an API token. Save the token in Settings before testing the connection. The token is stored in macOS Keychain and attached only as an Authorization bearer header to the normalized Groq endpoint.
 
-When available, Live Caption defaults to `qwen/qwen3.6-27b`. Requests to that exact model include `reasoning_effort: "none"`, use the translation-only prompt, and limit completion tokens for low latency. Other returned Groq models remain selectable and omit that model-specific field.
+When available, Live Caption defaults to `qwen/qwen3.8-27b`. Requests to that exact model include `reasoning_effort: "none"`, use the translation-only prompt, and limit completion tokens for low latency. Saved selections of the retired `qwen/qwen3.6-27b` migrate to Qwen 3.8. Other returned Groq models remain selectable; the no-reasoning control is limited to these supported Qwen model IDs.
 
 Groq receives the current confirmed source subtitle and the configured number of earlier confirmed source subtitles. It does not receive screenshots, diagnostic OCR, or previous translations. Review Groq’s own terms and privacy policy before sending sensitive text.
 

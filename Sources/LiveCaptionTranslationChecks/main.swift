@@ -443,7 +443,7 @@ private enum TranslationChecks {
         let groqConfiguration = ProviderConfiguration(
             preset: .groq,
             endpoint: groqEndpoint,
-            modelID: "qwen/qwen3.6-27b",
+            modelID: "qwen/qwen3.8-27b",
             bearerToken: "groq-secret-token"
         )
         StubURLProtocol.handler = { request in
@@ -459,12 +459,12 @@ private enum TranslationChecks {
                     httpVersion: nil,
                     headerFields: nil
                 )!,
-                Data(#"{"object":"list","data":[{"id":"z-model","active":true},{"id":"qwen/qwen3.6-27b","active":true},{"id":"a-model","active":true}]}"#.utf8)
+                Data(#"{"object":"list","data":[{"id":"z-model","active":true},{"id":"qwen/qwen3.8-27b","active":true},{"id":"a-model","active":true}]}"#.utf8)
             )
         }
         do {
             let models = try await provider.listModels(configuration: groqConfiguration)
-            guard models.map(\.id) == ["a-model", "qwen/qwen3.6-27b", "z-model"] else {
+            guard models.map(\.id) == ["a-model", "qwen/qwen3.8-27b", "z-model"] else {
                 fail("Groq models must populate the sorted selectable model list")
             }
         } catch {
@@ -476,7 +476,7 @@ private enum TranslationChecks {
                   request.value(forHTTPHeaderField: "Authorization") == "Bearer groq-secret-token",
                   let body = requestBodyData(request),
                   let json = try JSONSerialization.jsonObject(with: body) as? [String: Any],
-                  json["model"] as? String == "qwen/qwen3.6-27b",
+                  json["model"] as? String == "qwen/qwen3.8-27b",
                   json["max_completion_tokens"] as? Int == 128,
                   json["max_tokens"] == nil,
                   json["reasoning_effort"] as? String == "none",

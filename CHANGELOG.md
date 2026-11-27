@@ -4,8 +4,13 @@ All notable changes to Live Caption are documented here. The project follows [Se
 
 ## [Unreleased]
 
+### Fixed
+
+- Caption placement now handles background and text dragging without activating the panel; native edge resizing and watching-mode click-through are preserved.
+
 ### Changed
 
+- Groq now defaults to `qwen/qwen3.8-27b` with reasoning explicitly disabled for fast translation. Saved Qwen 3.6 selections migrate to Qwen 3.8; other model choices are preserved.
 - Reworked the app icon and product surfaces around a paired source-and-translation mark with a restrained jade accent.
 
 ### Planned
