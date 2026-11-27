@@ -51,6 +51,8 @@ An optional first argument selects the SwiftPM build's bin directory. This suite
 
 The checks use protocol stubs and do not require Ollama, LM Studio, Groq, a token, or network access. Keychain checks require a normal user login session.
 
+GitHub CI and draft-release builds use the supported Apple-silicon `macos-15` runner ([GitHub runner documentation](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)). The SwiftPM deployment target and release checks still require macOS 14.0 in both the app metadata and Mach-O executable. Hosted CI runs on macOS 15; runtime smoke testing on macOS 14 remains a separate release-acceptance check.
+
 ## Release build
 
 ```bash

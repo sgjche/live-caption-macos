@@ -10,6 +10,8 @@ All notable changes to Live Caption are documented here. The project follows [Se
 
 ### Changed
 
+- Moved CI and draft-release workflows to the supported macOS 15 Apple-silicon runner; the app still targets macOS 14.
+
 - Groq now defaults to `qwen/qwen3.8-27b` with reasoning explicitly disabled for fast translation. Saved Qwen 3.6 selections migrate to Qwen 3.8; other model choices are preserved.
 - Reworked the app icon and product surfaces around a paired source-and-translation mark with a restrained jade accent.
 
